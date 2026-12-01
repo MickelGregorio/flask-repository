@@ -1,6 +1,6 @@
 # Mickel Gregorio Portfolio
 
-**Live website:** [View my portfolio](YOUR_GITHUB_PAGES_URL)  <!-- TODO: https://<username>.github.io/<repo>/ -->
+**Live website:** [View my portfolio](https://mickelgregorio.github.io/flask-repository/)  
 
 ## About
 I am a 3rd-year BSIT student at FEU Cavite interested in programming, hardware, editing, and networking.
