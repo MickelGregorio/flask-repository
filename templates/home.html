@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div>
+    <h2>Hello, <em>I</em> Am<br>{{ p.name }}</h2>
+    <p class="sub">{{ p.role }}<br>{{ p.tagline }}</p>
+    <a class="btn" href="{{ url_for('projects') }}">View Projects</a>
+  </div>
+  <div class="arch"><img src="{{ url_for('static', filename='img/me.png') }}" alt="{{ p.name }}"></div>
+</section>
+{% endblock %}

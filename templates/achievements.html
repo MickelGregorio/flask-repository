@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="t ransom">Achievements</h1>
+<div class="grid">
+{% for c in certs %}
+  <a class="card lnk" href="{{ c.url }}" target="_blank" rel="noopener">
+    <div class="thumb cert" data-t="{{ c.tag }}">{% if exists('img/certs/' + c.img) %}<img src="{{ url_for('static', filename='img/certs/' + c.img) }}" alt="{{ c.title }} certificate">{% endif %}</div>
+    <h3>{{ c.title }}</h3><small>{{ c.by }}</small><p>Verify certificate ↗</p>
+  </a>
+{% endfor %}
+</div>
+<div class="card wide awards"><ul>{% for a in awards %}<li>{{ a }}</li>{% endfor %}</ul></div>
+{% endblock %}

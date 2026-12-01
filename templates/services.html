@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="t ransom">Services</h1>
+<p class="lead">What I can build for you. One person, from the first sketch to the live site.</p>
+<div class="svc-grid">
+{% for s in services %}
+  <div class="card hv svc">
+    <span class="n">{{ '%02d' % loop.index }}</span>
+    <h3>{{ s.title }}</h3>
+    <p>{{ s.desc }}</p>
+    <p class="good"><b>Good for:</b> {{ s.good }}</p>
+    <div class="tags">{% for t in s.stack %}<span>{{ t }}</span>{% endfor %}</div>
+    <p class="twist">{{ s.twist }}</p>
+  </div>
+{% endfor %}
+</div>
+<div class="card svc-cta">
+  <h3>Not sure which one you need?</h3>
+  <a class="btn" href="mailto:{{ p.email }}?subject=Project%20idea">Tell me what you’re building</a>
+</div>
+{% endblock %}

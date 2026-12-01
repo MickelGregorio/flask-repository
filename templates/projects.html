@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="t ransom">Projects</h1>
+<div class="grid">
+{% for x in projects %}
+  <div class="card hv">
+    {% set live = x.evidence[0][1] if x.evidence else '' %}
+    {% if live %}<a class="tl" href="{{ live }}" target="_blank" rel="noopener" aria-label="Open {{ x.title }}">{% endif %}
+    <div class="thumb" data-t="{{ x.tag }}">{% if exists('img/projects/' + x.img) %}<img src="{{ url_for('static', filename='img/projects/' + x.img) }}" alt="Screenshot of {{ x.title }}">{% endif %}</div>
+    {% if live %}</a>{% endif %}
+    <h3>{{ x.title }}</h3>
+    <p><b>Purpose:</b> {{ x.purpose }}</p>
+    <p><b>Tools:</b> {{ x.tools }}</p>
+    {% if x.contribution %}<p><b>My contribution:</b> {{ x.contribution }}</p>{% endif %}
+    {% if x.evidence %}<div class="ev">{% for label, url in x.evidence %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }} ↗</a>{% endfor %}</div>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

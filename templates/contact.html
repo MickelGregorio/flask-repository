@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="t block">Contact Me</h1>
+<div class="card wide contact">
+  <p><b>Open to internships and collaborations</b></p>
+  <p>Email: {{ p.email }}</p><p>Location: {{ p.location }}</p>
+  <p>GitHub: {{ p.github.replace('https://', '') }}</p>
+  <div class="btns">
+    <a class="btn" href="mailto:{{ p.email }}">Email me</a>
+    <a class="btn" href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="t pixel">Skills</h1>
+{% for g in groups %}
+<div class="group"><h3>{{ g.name }}</h3>
+  {% for n, v in g.rows %}
+  <div class="row"><span>{{ n }}</span><div class="bar"><i style="--i:{{ loop.index0 }}" data-v="{{ v }}"></i></div><b>{{ v }}%</b></div>
+  {% if used.get(n) %}<div class="used">Used in: {{ used[n] | join(', ') }}</div>{% endif %}
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}
